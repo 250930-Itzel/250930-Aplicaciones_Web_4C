@@ -1432,3 +1432,7 @@ textarea:focus-visible {
   .header-logo { max-width: 88px; max-height: 88px; }
   .wizard-card::before { top: 8px; right: 12px; }
 }
+
+
+/* Estilos para acceso y panel local PHP/MySQL */
+.login-page, .panel-page { background:linear-gradient(145deg,#f8f2fb 0%,#f1e9f7 52%,#fff5fa 100%); }
