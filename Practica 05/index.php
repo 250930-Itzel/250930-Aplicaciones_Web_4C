@@ -145,7 +145,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['formulario'] ?? '') === 'r
         <!-- =====================================================================
          BARRA DESPLEGABLE DE PERFIL E INTERFAZ
          ===================================================================== -->
-    <div class="topbar-tools">\n        <a class="btn-outline" href="login.php" style="text-decoration:none;padding:10px 16px;">Iniciar sesión</a>
+    <div class="topbar-tools">
+        <a class="btn-outline" href="login.php" style="text-decoration:none;padding:10px 16px;">Iniciar sesión</a>
         <button type="button" class="btn-primary" id="btnVistaRegistro">
             <span class="material-symbols-outlined" aria-hidden="true">person_add</span> Registro Usuario
         </button>
