@@ -1,0 +1,26 @@
+CREATE DATABASE IF NOT EXISTS mecagest CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE mecagest;
+CREATE TABLE IF NOT EXISTS usuarios (
+ id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ titulo VARCHAR(20) NOT NULL,
+ nombres VARCHAR(100) NOT NULL,
+ apellido_paterno VARCHAR(80) NOT NULL,
+ apellido_materno VARCHAR(80) NULL,
+ genero VARCHAR(5) NOT NULL,
+ fecha_nacimiento DATE NOT NULL,
+ correo VARCHAR(150) NOT NULL UNIQUE,
+ lada_pais VARCHAR(8) NOT NULL DEFAULT '+52',
+ telefono VARCHAR(20) NOT NULL,
+ horario_inicio TIME NOT NULL,
+ horario_fin TIME NOT NULL,
+ nombre_usuario VARCHAR(50) NOT NULL UNIQUE,
+ password_hash VARCHAR(255) NOT NULL,
+ pais VARCHAR(80) NOT NULL,
+ estado VARCHAR(80) NOT NULL,
+ ciudad VARCHAR(100) NOT NULL,
+ calle VARCHAR(120) NOT NULL,
+ numero VARCHAR(20) NOT NULL,
+ colonia VARCHAR(100) NOT NULL,
+ codigo_postal CHAR(5) NOT NULL,
+ creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
