@@ -1,5 +1,7 @@
 <?php
-// Procesamiento del formulario MecaGest con PHP.
+declare(strict_types=1);
+require_once __DIR__ . '/config/conexion.php';
+
 function limpiar($valor): string {
     return htmlspecialchars(trim((string)$valor), ENT_QUOTES, 'UTF-8');
 }
@@ -42,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['formulario'] ?? '') === 'r
         $erroresPHP[] = 'El correo electrónico no tiene un formato válido.';
     }
 
-    $telefono = preg_replace('/\D+/', '', (string)($_POST['numTelefonico'] ?? ''));
+    $telefono = preg_replace('/[^0-9]/', '', (string)($_POST['numTelefonico'] ?? ''));
     if ($telefono !== '' && (strlen($telefono) < 7 || strlen($telefono) > 12)) {
         $erroresPHP[] = 'El teléfono debe contener entre 7 y 12 dígitos.';
     }
@@ -76,13 +78,48 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['formulario'] ?? '') === 'r
     }
 
     if (!$erroresPHP) {
-        $registroRecibido = true;
-        foreach ($camposObligatorios as $campo => $etiqueta) {
-            if ($campo !== 'password' && $campo !== 'confirmarPassword') {
-                $datosRegistro[$campo] = limpiar($_POST[$campo] ?? '');
+        try {
+            $sql = "INSERT INTO usuarios
+                (titulo, nombres, apellido_paterno, apellido_materno, genero, fecha_nacimiento,
+                 correo, lada_pais, telefono, horario_inicio, horario_fin, nombre_usuario,
+                 password_hash, pais, estado, ciudad, calle, numero, colonia, codigo_postal)
+                VALUES
+                (:titulo, :nombres, :apellido_paterno, :apellido_materno, :genero, :fecha_nacimiento,
+                 :correo, :lada_pais, :telefono, :horario_inicio, :horario_fin, :nombre_usuario,
+                 :password_hash, :pais, :estado, :ciudad, :calle, :numero, :colonia, :codigo_postal)";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([
+                ':titulo' => trim((string)($_POST['titleCortesia'] ?? '')),
+                ':nombres' => trim((string)($_POST['name'] ?? '')),
+                ':apellido_paterno' => trim((string)($_POST['campo_paterno_reg'] ?? '')),
+                ':apellido_materno' => trim((string)($_POST['campo_materno_reg'] ?? '')),
+                ':genero' => trim((string)($_POST['genero'] ?? '')),
+                ':fecha_nacimiento' => $fechaNacimiento,
+                ':correo' => $correo,
+                ':lada_pais' => trim((string)($_POST['ladaPais'] ?? '+52')),
+                ':telefono' => $telefono,
+                ':horario_inicio' => trim((string)($_POST['horarioContactoInicio'] ?? '')),
+                ':horario_fin' => trim((string)($_POST['horarioContactoFin'] ?? '')),
+                ':nombre_usuario' => trim((string)($_POST['user'] ?? '')),
+                ':password_hash' => password_hash($password, PASSWORD_DEFAULT),
+                ':pais' => trim((string)($_POST['pais'] ?? '')),
+                ':estado' => trim((string)($_POST['estado'] ?? '')),
+                ':ciudad' => trim((string)($_POST['ciudad'] ?? '')),
+                ':calle' => trim((string)($_POST['calle'] ?? '')),
+                ':numero' => trim((string)($_POST['numero'] ?? '')),
+                ':colonia' => trim((string)($_POST['colonia'] ?? '')),
+                ':codigo_postal' => $codigoPostal
+            ]);
+            header('Location: login.php?registro=exitoso');
+            exit;
+        } catch (PDOException $e) {
+            if ($e->getCode() === '23000') {
+                $erroresPHP[] = 'El nombre de usuario o el correo ya están registrados. Usa otros datos.';
+            } else {
+                error_log($e->getMessage());
+                $erroresPHP[] = 'No fue posible guardar el registro. Verifica que la base de datos esté instalada e importada.';
             }
         }
-        $datosRegistro['ladaPais'] = limpiar($_POST['ladaPais'] ?? '+52');
     }
 }
 ?>
@@ -108,7 +145,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['formulario'] ?? '') === 'r
         <!-- =====================================================================
          BARRA DESPLEGABLE DE PERFIL E INTERFAZ
          ===================================================================== -->
-    <div class="topbar-tools">
+    <div class="topbar-tools">\n        <a class="btn-outline" href="login.php" style="text-decoration:none;padding:10px 16px;">Iniciar sesión</a>
         <button type="button" class="btn-primary" id="btnVistaRegistro">
             <span class="material-symbols-outlined" aria-hidden="true">person_add</span> Registro Usuario
         </button>
