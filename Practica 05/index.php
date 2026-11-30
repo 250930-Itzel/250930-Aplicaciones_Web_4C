@@ -214,7 +214,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['formulario'] ?? '') === 'r
 <?php if ($registroRecibido): ?>
     <section class="form-banner" role="status" style="display:block; margin: 18px auto; max-width: 1100px;">
         <h3>¡Registro recibido correctamente con PHP!</h3>
-        <p>Los datos fueron procesados en el servidor. Esta práctica no utiliza una base de datos, por lo que la información no queda almacenada permanentemente.</p>
+        <p>Los datos se guardaron correctamente en la base de datos MySQL de MecaGest.</p>
         <p><strong>Nombre:</strong> <?= $datosRegistro['name'] . ' ' . $datosRegistro['campo_paterno_reg'] ?></p>
         <p><strong>Correo:</strong> <?= $datosRegistro['email'] ?></p>
         <p><strong>Teléfono:</strong> <?= $datosRegistro['ladaPais'] . ' ' . $datosRegistro['numTelefonico'] ?></p>
