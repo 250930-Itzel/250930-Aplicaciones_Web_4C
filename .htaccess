@@ -1,0 +1,2 @@
+# Prioriza index.php como página principal cuando el servidor soporte PHP.
+DirectoryIndex index.php index.html
