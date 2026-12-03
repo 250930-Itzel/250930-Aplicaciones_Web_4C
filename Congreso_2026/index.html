@@ -3,36 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Línea del tiempo interactiva y resúmenes de las conferencias del Congreso NEXT UTXJ 2026.">
-  <title>Congreso NEXT UTXJ 2026 | Línea del tiempo</title>
+  <meta name="description" content="Programa interactivo y resúmenes de las conferencias del Congreso NEXT UTXJ 2026.">
+  <title>Congreso NEXT UTXJ 2026 | Programa oficial</title>
   <link rel="stylesheet" href="assets/css/estilos.css">
   <script src="assets/js/app.js" defer></script>
 </head>
 <body>
 <header class="hero" id="inicio">
-  <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-  <nav class="top-nav"><a class="brand" href="#inicio"><span class="brand-mark">N</span><span>NEXT <b>UTXJ</b></span></a><a class="nav-link" href="#programa">Explorar programa <span>↘</span></a></nav>
+  <nav class="top-nav">
+    <a class="institution-logo" href="https://utxicotepec.edu.mx/" target="_blank" rel="noopener" aria-label="Sitio oficial de la UTXJ">
+      <img src="https://utxicotepec.edu.mx/wp-content/uploads/2025/02/Logo-UTXJ.png" alt="Universidad Tecnológica de Xicotepec de Juárez">
+    </a>
+    <a class="nav-link" href="#programa">Programa del congreso <span>↘</span></a>
+  </nav>
   <div class="hero-content">
-    <p class="eyebrow">UNIVERSIDAD TECNOLÓGICA DE XICOTEPEC DE JUÁREZ</p><p class="area-kicker">ÁREA · TECNOLOGÍAS DE LA INFORMACIÓN</p>
-    <h1>Congreso <span>NEXT</span><br>UTXJ 2026</h1>
-    <p class="hero-copy">Ideas que conectan. Tecnología que transforma.</p>
-    <p class="hero-description">Explora las conferencias del encuentro de Tecnologías de la Información del 23 al 27 de noviembre de 2026. Selecciona cualquier evento para consultar su resumen.</p>
-    <a class="primary-link" href="#programa">Ver línea del tiempo <span>↓</span></a>
+    <p class="eyebrow">UNIVERSIDAD TECNOLÓGICA DE XICOTEPEC DE JUÁREZ</p>
+    <p class="area-kicker">ÁREA · TECNOLOGÍAS DE LA INFORMACIÓN</p>
+    <h1>CONGRESO<br><span>NEXT 2026</span></h1>
+    <p class="hero-copy">Tecnología, conocimiento e innovación.</p>
+    <p class="hero-description">Consulta el programa del 23 al 27 de noviembre de 2026. Explora las sesiones por día y selecciona cada conferencia para conocer su resumen.</p>
+    <a class="primary-link" href="#programa">Explorar programa <span>↓</span></a>
   </div>
-  <div class="hero-stats"><div><strong>5</strong><span>DÍAS</span></div><div><strong id="total-conferencias">24</strong><span>CONFERENCIAS</span></div><div><strong>2026</strong><span>EDICIÓN</span></div></div>
+  <div class="hero-stats">
+    <div><strong>05</strong><span>DÍAS DE ACTIVIDAD</span></div>
+    <div><strong id="total-conferencias">24</strong><span>SESIONES</span></div>
+    <div><strong>2026</strong><span>EDICIÓN NEXT</span></div>
+  </div>
 </header>
 <main>
   <section class="intro section-wrap" id="programa">
-    <div><p class="eyebrow dark">PROGRAMA INTERACTIVO</p><h2>Una semana de<br><span>conocimiento</span></h2></div>
-    <p>La línea del tiempo está organizada por fecha y hora. Haz clic en una conferencia para saltar a su ficha y leer una síntesis del tema anunciado.</p>
+    <div><p class="eyebrow dark">AGENDA ACADÉMICA</p><h2>Programa del<br><span>Congreso NEXT</span></h2></div>
+    <p>Encuentra cada actividad por fecha, horario y modalidad. Los eventos están vinculados con sus respectivas fichas de resumen para facilitar la consulta.</p>
   </section>
-  <section class="timeline section-wrap" id="linea-tiempo" aria-label="Línea del tiempo de conferencias"></section>
+  <nav class="day-nav section-wrap" id="navegacion-dias" aria-label="Navegación por día del congreso"></nav>
+  <section class="timeline section-wrap" id="linea-tiempo" aria-label="Programa de conferencias"></section>
   <section class="summaries section-wrap" id="resumenes">
-    <div class="summary-heading"><p class="eyebrow dark">CONSULTA POR CONFERENCIA</p><h2>Ideas principales <span>de cada sesión</span></h2><p>Selecciona una tarjeta desde la línea del tiempo o consulta los resúmenes en esta sección.</p></div>
+    <div class="summary-heading"><p class="eyebrow dark">MATERIAL DE CONSULTA</p><h2>Resúmenes de las<br><span>conferencias</span></h2><p>Consulta los puntos principales de cada sesión. Los resúmenes se identifican como síntesis cuando el programa no proporciona una descripción oficial.</p></div>
     <div id="resumenes-conferencias"></div>
   </section>
-  <aside class="note section-wrap"><span>i</span><p><strong>Nota sobre los resúmenes:</strong> se elaboraron como síntesis temáticas a partir de los títulos y datos del programa proporcionado. Cuando el documento no incluye ponente o descripción, se indica expresamente. No son transcripciones de las ponencias.</p></aside>
+  <aside class="note section-wrap"><span>i</span><p><strong>Nota:</strong> los resúmenes son síntesis temáticas elaboradas a partir de los títulos y datos disponibles en el programa. No representan transcripciones de las ponencias.</p></aside>
 </main>
-<footer><a class="brand footer-brand" href="#inicio"><span class="brand-mark">N</span><span>NEXT <b>UTXJ</b></span></a><p>Congreso NEXT UTXJ 2026 · Tecnologías de la Información</p><a href="#inicio">Volver al inicio ↑</a></footer>
+<footer>
+  <a class="footer-institution-logo" href="https://utxicotepec.edu.mx/" target="_blank" rel="noopener"><img src="https://utxicotepec.edu.mx/wp-content/uploads/2025/02/Logo-UTXJ.png" alt="UTXJ"></a>
+  <p>Congreso NEXT UTXJ 2026 · Área de Tecnologías de la Información</p>
+  <a href="#inicio">Volver al inicio ↑</a>
+</footer>
 </body>
 </html>
