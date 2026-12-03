@@ -38,11 +38,17 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const idFor = (dayIndex,eventIndex) => "conferencia-"+(dayIndex+1)+"-"+(eventIndex+1);
 const timeline = document.getElementById("linea-tiempo");
 const summaries = document.getElementById("resumenes-conferencias");
+const dayNav = document.getElementById("navegacion-dias");
 let total = 0;
 programa.forEach((dia,di)=>{
   total += dia.eventos.length;
   const block = document.createElement("section");
   block.className="day-block";
+  block.id="dia-"+(di+1);
+  const dayLink=document.createElement("a");
+  dayLink.href="#dia-"+(di+1);
+  dayLink.innerHTML="<small>"+esc(dia.fecha)+"</small><strong>"+esc(dia.dia.replace(" de noviembre",""))+"</strong>";
+  dayNav.appendChild(dayLink);
   block.innerHTML='<div class="day-heading"><div class="day-date"><span>'+esc(dia.fecha)+'</span><h3>'+esc(dia.dia)+'</h3></div><span class="day-mode">'+esc(dia.modalidad)+'</span></div><div class="timeline-list"></div>';
   const list=block.querySelector(".timeline-list");
   const sumDay=document.createElement("section");
