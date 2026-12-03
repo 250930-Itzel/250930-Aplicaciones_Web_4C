@@ -37,7 +37,6 @@ const programa = [
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const idFor = (dayIndex,eventIndex) => "conferencia-"+(dayIndex+1)+"-"+(eventIndex+1);
 const timeline = document.getElementById("linea-tiempo");
-const summaries = document.getElementById("resumenes-conferencias");
 const track = document.createElement("div");
 track.className = "timeline-track";
 timeline.appendChild(track);
@@ -56,10 +55,6 @@ programa.forEach((dia,di)=>{
   dayMarker.id="dia-"+(di+1);
   dayMarker.innerHTML='<span class="day-marker-dot"></span><div><small>'+esc(dia.fecha)+'</small><strong>'+esc(dia.dia.replace(" de noviembre",""))+'</strong><em>'+esc(dia.modalidad)+'</em></div>';
   track.appendChild(dayMarker);
-  const sumDay=document.createElement("section");
-  sumDay.className="summary-day";
-  sumDay.innerHTML='<div class="summary-day-title"><span>'+esc(dia.fecha)+'</span><h3>'+esc(dia.dia)+'</h3></div><div class="summary-grid"></div>';
-  const grid=sumDay.querySelector(".summary-grid");
   dia.eventos.forEach((ev,ei)=>{
     const id=idFor(di,ei);
     const imageName=imageFiles[di]?.[ei] || "futuro-conectado";
@@ -67,13 +62,19 @@ programa.forEach((dia,di)=>{
     const link=document.createElement("a");
     link.className="timeline-event "+(ei%2===0?"event-above":"event-below");
     link.href="#"+id;
+    link.setAttribute("aria-label","Ver resumen de "+ev[2]);
+    link.addEventListener("click",event=>{event.preventDefault();abrirDetalle(dia,ev);});
     link.innerHTML='<span class="event-dot"></span><span class="event-info"><span class="event-time">'+esc(ev[0])+'</span><img class="event-image" src="'+imageUrl+'" alt="Imagen ilustrativa sobre '+esc(ev[2])+'" loading="lazy"><small>'+esc(ev[1])+'</small><strong>'+esc(ev[2])+'</strong><span class="event-speaker">'+esc(ev[3])+'</span></span>';
     track.appendChild(link);
-    const card=document.createElement("article");
-    card.className="summary-card"; card.id=id;
-    card.innerHTML='<div class="card-top"><span class="card-time">'+esc(ev[0])+'</span><span class="card-type">'+esc(ev[1])+'</span></div><h4>'+esc(ev[2])+'</h4><p class="speaker"><span>PONENTE</span>'+esc(ev[3])+'</p><p class="summary-text">'+esc(ev[4])+'</p><div class="keywords">'+ev[5].map(k=>'<span>'+esc(k)+'</span>').join("")+'</div><a class="back-link" href="#programa">↑ Volver a la línea del tiempo</a>';
-    grid.appendChild(card);
   });
-  summaries.appendChild(sumDay);
 });
 document.getElementById("total-conferencias").textContent=total;
+
+const dialog=document.getElementById("detalle-conferencia");
+const detalle=document.getElementById("detalle-contenido");
+function abrirDetalle(dia,ev){
+  detalle.innerHTML='<p class="eyebrow dark">'+esc(dia.fecha)+' · '+esc(ev[0])+'</p><p class="detail-type">'+esc(ev[1])+'</p><h2 id="detalle-titulo">'+esc(ev[2])+'</h2><p class="detail-speaker"><strong>PONENTE</strong><br>'+esc(ev[3])+'</p><h3>Resumen de la conferencia</h3><p class="detail-summary">'+esc(ev[4])+'</p><div class="keywords">'+ev[5].map(k=>'<span>'+esc(k)+'</span>').join("")+'</div>';
+  dialog.showModal();
+}
+dialog.querySelector(".dialog-close").addEventListener("click",()=>dialog.close());
+dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
