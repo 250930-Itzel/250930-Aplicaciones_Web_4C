@@ -67,7 +67,7 @@ programa.forEach((dia,di)=>{
     const link=document.createElement("a");
     link.className="timeline-event "+(ei%2===0?"event-above":"event-below");
     link.href="#"+id;
-    link.innerHTML='<span class="event-time">'+esc(ev[0])+'</span><span class="event-dot"></span><span class="event-info"><img class="event-image" src="'+imageUrl+'" alt="Imagen ilustrativa sobre '+esc(ev[2])+'" loading="lazy"><small>'+esc(ev[1])+'</small><strong>'+esc(ev[2])+'</strong><span class="event-speaker">'+esc(ev[3])+'</span></span>';
+    link.innerHTML='<span class="event-dot"></span><span class="event-info"><span class="event-time">'+esc(ev[0])+'</span><img class="event-image" src="'+imageUrl+'" alt="Imagen ilustrativa sobre '+esc(ev[2])+'" loading="lazy"><small>'+esc(ev[1])+'</small><strong>'+esc(ev[2])+'</strong><span class="event-speaker">'+esc(ev[3])+'</span></span>';
     track.appendChild(link);
     const card=document.createElement("article");
     card.className="summary-card"; card.id=id;
