@@ -38,34 +38,42 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const idFor = (dayIndex,eventIndex) => "conferencia-"+(dayIndex+1)+"-"+(eventIndex+1);
 const timeline = document.getElementById("linea-tiempo");
 const summaries = document.getElementById("resumenes-conferencias");
-const dayNav = document.getElementById("navegacion-dias");
+const track = document.createElement("div");
+track.className = "timeline-track";
+timeline.appendChild(track);
+const imageTopics = [
+ ["natural-language-processing","artificial-intelligence-ethics","AI-language-model-computer","cybersecurity-hacker","technology-business-entrepreneur","software-development-programming","mobile-robotics","data-analytics-dashboard"],
+ ["smiling-person-positive-wellbeing"],
+ ["human-gait-motion-analysis","artificial-intelligence-neural-network","cybersecurity-network-security","machine-learning-healthcare","medical-artificial-intelligence","sleep-apnea-health-technology"],
+ ["business-startup-entrepreneurship"],
+ ["personal-growth-motivation","conference-speaker-stage","artificial-intelligence-robot","education-programming-computer","university-students-campus","coding-data-science","teamwork-innovation","digital-ecosystem-network"]
+];
 let total = 0;
 programa.forEach((dia,di)=>{
   total += dia.eventos.length;
-  const block = document.createElement("section");
-  block.className="day-block";
-  block.id="dia-"+(di+1);
-  const dayLink=document.createElement("a");
-  dayLink.href="#dia-"+(di+1);
-  dayLink.innerHTML="<small>"+esc(dia.fecha)+"</small><strong>"+esc(dia.dia.replace(" de noviembre",""))+"</strong>";
-  dayNav.appendChild(dayLink);
-  block.innerHTML='<div class="day-heading"><div class="day-date"><span>'+esc(dia.fecha)+'</span><h3>'+esc(dia.dia)+'</h3></div><span class="day-mode">'+esc(dia.modalidad)+'</span></div><div class="timeline-list"></div>';
-  const list=block.querySelector(".timeline-list");
+  const dayMarker=document.createElement("div");
+  dayMarker.className="timeline-day-marker";
+  dayMarker.id="dia-"+(di+1);
+  dayMarker.innerHTML='<span class="day-marker-dot"></span><div><small>'+esc(dia.fecha)+'</small><strong>'+esc(dia.dia.replace(" de noviembre",""))+'</strong><em>'+esc(dia.modalidad)+'</em></div>';
+  track.appendChild(dayMarker);
   const sumDay=document.createElement("section");
   sumDay.className="summary-day";
   sumDay.innerHTML='<div class="summary-day-title"><span>'+esc(dia.fecha)+'</span><h3>'+esc(dia.dia)+'</h3></div><div class="summary-grid"></div>';
   const grid=sumDay.querySelector(".summary-grid");
   dia.eventos.forEach((ev,ei)=>{
     const id=idFor(di,ei);
+    const topic=imageTopics[di]?.[ei] || "technology-conference";
+    const imageUrl="https://loremflickr.com/640/360/"+encodeURIComponent(topic);
     const link=document.createElement("a");
-    link.className="timeline-event "+(ei%2===0?"event-above":"event-below"); link.href="#"+id;
-    link.innerHTML='<span class="event-dot"></span><span class="event-time">'+esc(ev[0])+'</span><span class="event-info"><small>'+esc(ev[1])+'</small><strong>'+esc(ev[2])+'</strong><span class="event-speaker">'+esc(ev[3])+'</span></span><span class="event-arrow" aria-hidden="true">↗</span>';
-    list.appendChild(link);
+    link.className="timeline-event "+(ei%2===0?"event-above":"event-below");
+    link.href="#"+id;
+    link.innerHTML='<span class="event-time">'+esc(ev[0])+'</span><span class="event-dot"></span><span class="event-info"><img class="event-image" src="'+imageUrl+'" alt="Imagen ilustrativa sobre '+esc(ev[2])+'" loading="lazy"><small>'+esc(ev[1])+'</small><strong>'+esc(ev[2])+'</strong><span class="event-speaker">'+esc(ev[3])+'</span></span>';
+    track.appendChild(link);
     const card=document.createElement("article");
     card.className="summary-card"; card.id=id;
     card.innerHTML='<div class="card-top"><span class="card-time">'+esc(ev[0])+'</span><span class="card-type">'+esc(ev[1])+'</span></div><h4>'+esc(ev[2])+'</h4><p class="speaker"><span>PONENTE</span>'+esc(ev[3])+'</p><p class="summary-text">'+esc(ev[4])+'</p><div class="keywords">'+ev[5].map(k=>'<span>'+esc(k)+'</span>').join("")+'</div><a class="back-link" href="#programa">↑ Volver a la línea del tiempo</a>';
     grid.appendChild(card);
   });
-  timeline.appendChild(block); summaries.appendChild(sumDay);
+  summaries.appendChild(sumDay);
 });
 document.getElementById("total-conferencias").textContent=total;
