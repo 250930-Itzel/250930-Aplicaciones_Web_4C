@@ -41,12 +41,12 @@ const summaries = document.getElementById("resumenes-conferencias");
 const track = document.createElement("div");
 track.className = "timeline-track";
 timeline.appendChild(track);
-const imageTopics = [
- ["natural-language-processing","artificial-intelligence-ethics","AI-language-model-computer","cybersecurity-hacker","technology-business-entrepreneur","software-development-programming","mobile-robotics","data-analytics-dashboard"],
- ["smiling-person-positive-wellbeing"],
- ["human-gait-motion-analysis","artificial-intelligence-neural-network","cybersecurity-network-security","machine-learning-healthcare","medical-artificial-intelligence","sleep-apnea-health-technology"],
- ["business-startup-entrepreneurship"],
- ["personal-growth-motivation","conference-speaker-stage","artificial-intelligence-robot","education-programming-computer","university-students-campus","coding-data-science","teamwork-innovation","digital-ecosystem-network"]
+const imageFiles = [
+ ["pln-espanol","ia-responsable","agentes-ia","ingenieria-social","innovacion-emprendimiento","ia-desarrollo-real","robotica-movil","analisis-datos"],
+ ["bienestar-personal"],
+ ["marcha-humana-ia","estado-actual-ia","seguridad-informatica","machine-learning-salud","diagnostico-medico-ia","apnea-sueno-ia"],
+ ["crecimiento-personal"],
+ ["conferencia-magistral","ia-interactiva","copilotos-aula","vida-universitaria","codigo-y-datos","personas-procesos","ecosistemas-digitales","futuro-conectado"]
 ];
 let total = 0;
 programa.forEach((dia,di)=>{
@@ -62,8 +62,8 @@ programa.forEach((dia,di)=>{
   const grid=sumDay.querySelector(".summary-grid");
   dia.eventos.forEach((ev,ei)=>{
     const id=idFor(di,ei);
-    const topic=imageTopics[di]?.[ei] || "technology-conference";
-    const imageUrl="https://loremflickr.com/640/360/"+encodeURIComponent(topic);
+    const imageName=imageFiles[di]?.[ei] || "futuro-conectado";
+    const imageUrl="assets/imagenes/"+imageName+".svg";
     const link=document.createElement("a");
     link.className="timeline-event "+(ei%2===0?"event-above":"event-below");
     link.href="#"+id;
