@@ -83,3 +83,45 @@ body{background:#f7faf8}
 .detail-speaker strong{color:#8b99aa;font-size:10px;letter-spacing:.12em}
 .detail-summary{color:#596a80;font-size:14px;line-height:1.8}
 @media(max-width:760px){.timeline{width:100%;padding-inline:8px}.conference-dialog{padding:25px 21px}}
+
+
+/* Identidad visual tecnológica: interfaz oscura, acentos eléctricos y alto contraste */
+:root{
+ --navy:#07111f;--navy2:#0b1c32;--blue:#28c5f5;--green:#19d3c5;
+ --ink:#e6f0ff;--muted:#9aacc4;--line:#203653;--paper:#07111f;--white:#0e1d31;
+ --shadow:0 18px 55px rgba(0,0,0,.28);
+}
+body{background:#07111f;color:#e6f0ff}
+.hero{background:radial-gradient(circle at 82% 35%,rgba(36,197,245,.22),transparent 29%),radial-gradient(circle at 12% 90%,rgba(111,82,255,.17),transparent 30%),linear-gradient(125deg,#050b15 0%,#0a1b31 58%,#102b49 100%);border-bottom:1px solid #1c4261}
+.eyebrow{color:#5bdcff}.area-kicker{border-color:rgba(40,197,245,.45);background:rgba(18,102,145,.18);color:#a9edff}
+.hero h1 span{color:#42d9ff}.hero-copy{color:#f0f7ff}.hero-description{color:#b7c8dd}
+.nav-link{color:#d9eaff}.nav-link span{color:#42d9ff}
+.primary-link{background:linear-gradient(100deg,#087eb8,#17b9d5);box-shadow:0 8px 25px rgba(0,174,230,.2)}.primary-link:hover{background:linear-gradient(100deg,#096d9f,#0e9db9)}
+.hero-stats span{color:#9dbbd4}.hero-stats strong{color:#eaf8ff}
+.intro h2,.summary-heading h2{color:#f0f6ff}.intro h2 span,.summary-heading h2 span{color:#39d5ff}
+.intro>p{color:#9aacc4}.eyebrow.dark{color:#40d8f7}
+.timeline{scrollbar-color:#167ca7 #10243b}
+.timeline-track:before{background:linear-gradient(90deg,#147eaf,#22c7ef,#7868ff)}
+.timeline-day-marker>div{background:linear-gradient(145deg,#102945,#0d2036);border-color:#244765;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.timeline-day-marker small{color:#42d7ff}.timeline-day-marker strong{color:#f0f7ff}.timeline-day-marker em{color:#a4b7cf}
+.day-marker-dot{background:#31d3f2;box-shadow:0 0 0 3px #245a7d}
+.timeline-event:hover,.timeline-event:focus-visible{background:rgba(30,131,179,.12);outline-color:#1d83ae}
+.timeline-event .event-dot{background:#40d9ff;box-shadow:0 0 0 3px #175a7c}
+.timeline-event .event-info{background:linear-gradient(155deg,#122943,#0d1e32);border-color:#24415f;box-shadow:0 12px 30px rgba(0,0,0,.27)}
+.timeline-event .event-image{background:#102b43;border:1px solid #254763}
+.timeline-event .event-info small{color:#4bd9ef}
+.timeline-event .event-info strong{color:#edf6ff}
+.timeline-event .event-time{color:#5bdcff}
+.timeline-event .event-speaker{color:#9db1c9}
+.conference-dialog{background:#0c1b2e;color:#eaf4ff;border-color:#24415f;box-shadow:0 24px 90px rgba(0,0,0,.65)}
+.conference-dialog::backdrop{background:rgba(1,7,16,.82)}
+.dialog-close{background:#17344f;color:#53dafa}
+.conference-dialog .detail-type{color:#43d5ee}
+.conference-dialog h2,.conference-dialog h3{color:#f0f7ff}
+.detail-speaker{color:#afc3da}.detail-speaker strong{color:#50d6f4}
+.detail-summary{color:#c0cee0}
+.keywords span{background:#12364b;color:#60def4;border:1px solid #20516a}
+footer{background:#040a13;color:#9eb3cc;border-top:1px solid #1b3854}
+footer>a:last-child{color:#4bd8f6}
+.institution-logo,.footer-institution-logo{box-shadow:0 8px 28px rgba(0,0,0,.24)}
+@media(max-width:760px){.hero{background:radial-gradient(circle at 85% 25%,rgba(36,197,245,.2),transparent 35%),linear-gradient(145deg,#050b15,#102b49)}}
