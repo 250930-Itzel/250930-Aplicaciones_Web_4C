@@ -58,7 +58,7 @@ programa.forEach((dia,di)=>{
   dia.eventos.forEach((ev,ei)=>{
     const id=idFor(di,ei);
     const link=document.createElement("a");
-    link.className="timeline-event"; link.href="#"+id;
+    link.className="timeline-event "+(ei%2===0?"event-above":"event-below"); link.href="#"+id;
     link.innerHTML='<span class="event-dot"></span><span class="event-time">'+esc(ev[0])+'</span><span class="event-info"><small>'+esc(ev[1])+'</small><strong>'+esc(ev[2])+'</strong><span class="event-speaker">'+esc(ev[3])+'</span></span><span class="event-arrow" aria-hidden="true">↗</span>';
     list.appendChild(link);
     const card=document.createElement("article");
