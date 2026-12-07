@@ -106,7 +106,8 @@ function abrirDetalle(dia,ev,imageUrl,id){
       '<textarea id="interest-'+id+'" data-reflection="interest" placeholder="¿Qué idea, dato o ejemplo te llamó más la atención y por qué?">'+esc(saved.interest||"")+'</textarea>'+
       '<label for="challenge-'+id+'">3. Mi reto personal</label>'+
       '<textarea id="challenge-'+id+'" data-reflection="challenge" placeholder="¿Cómo aplicarás lo aprendido o qué habilidad te propones desarrollar?">'+esc(saved.challenge||"")+'</textarea>'+
-      '<p class="save-status" role="status">Tus respuestas se guardan automáticamente en este navegador.</p>'+
+      '<button class="ai-prompt-button" type="button" data-ai-prompt>Copiar guía para revisar mis ideas con IA</button>'+
+      '<p class="save-status" role="status">Tus respuestas se guardan automáticamente en este navegador. Después puedes pegar la guía en tu asistente de IA; conserva tu experiencia y tus conclusiones personales.</p>'+
     '</section>';
   detalle.querySelectorAll("[data-reflection]").forEach(field=>{
     field.addEventListener("input",()=>{
@@ -114,6 +115,13 @@ function abrirDetalle(dia,ev,imageUrl,id){
       detalle.querySelectorAll("[data-reflection]").forEach(input=>values[input.dataset.reflection]=input.value);
       localStorage.setItem(savedKey,JSON.stringify(values));
     });
+  });
+  const aiButton=detalle.querySelector("[data-ai-prompt]");
+  aiButton.addEventListener("click",async()=>{
+    const values={};
+    detalle.querySelectorAll("[data-reflection]").forEach(input=>values[input.dataset.reflection]=input.value);
+    const prompt="Ayúdame a mejorar la claridad y organización de mis ideas sobre esta actividad del Congreso NEXT UTXJ 2026, sin inventar experiencias ni escribir una reflexión que no sea mía. Haz preguntas para que yo profundice y señala errores de redacción.\\nConferencia: "+ev[2]+"\\nPonente: "+ev[3]+"\\nResumen: "+ev[4]+"\\nMis conclusiones: "+(values.conclusion||"Pendiente")+"\\nPuntos de interés: "+(values.interest||"Pendiente")+"\\nMi reto personal: "+(values.challenge||"Pendiente");
+    try{await navigator.clipboard.writeText(prompt);aiButton.textContent="Guía copiada";}catch(error){aiButton.textContent="No se pudo copiar la guía";}
   });
   dialog.showModal();
 }
