@@ -130,3 +130,22 @@ footer>a:last-child{color:#4bd8f6}
 .detail-image{display:block;width:100%;max-height:320px;margin:18px 0 22px;object-fit:cover;object-position:center;border:1px solid rgba(90,190,220,.25);border-radius:16px;background:#071a35;box-shadow:0 12px 32px rgba(5,20,42,.16)}
 .conference-dialog{width:min(760px,calc(100% - 28px));max-height:88vh;overflow-y:auto}
 @media(max-width:600px){.detail-image{max-height:230px;border-radius:12px}.conference-dialog{padding:24px 18px}}
+
+/* Las fotografías del PDF se muestran solo dentro de la ficha desplegable. */
+.timeline-event .event-image{display:none!important}
+.detail-image{
+  display:block;
+  width:min(100%,320px);
+  aspect-ratio:1/1;
+  height:auto;
+  max-height:320px;
+  margin:18px auto 22px;
+  object-fit:contain;
+  object-position:center;
+  border:3px solid #fff;
+  border-radius:18px;
+  background:#f2f5f6;
+  box-shadow:0 10px 28px rgba(5,20,42,.18);
+}
+.conference-dialog{width:min(760px,calc(100% - 28px));max-height:88vh;overflow-y:auto}
+@media(max-width:600px){.detail-image{width:min(100%,240px);max-height:240px}.conference-dialog{padding:24px 18px}}
