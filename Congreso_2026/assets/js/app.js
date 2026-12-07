@@ -63,7 +63,7 @@ programa.forEach((dia,di)=>{
     link.className="timeline-event "+(ei%2===0?"event-above":"event-below");
     link.href="#"+id;
     link.setAttribute("aria-label","Ver resumen de "+ev[2]);
-    link.addEventListener("click",event=>{event.preventDefault();abrirDetalle(dia,ev);});
+    link.addEventListener("click",event=>{event.preventDefault();abrirDetalle(dia,ev,imageUrl);});
     link.innerHTML='<span class="event-dot"></span><span class="event-info"><span class="event-time">'+esc(ev[0])+'</span><img class="event-image" src="'+imageUrl+'" alt="Imagen ilustrativa sobre '+esc(ev[2])+'" loading="lazy"><small>'+esc(ev[1])+'</small><strong>'+esc(ev[2])+'</strong><span class="event-speaker">'+esc(ev[3])+'</span></span>';
     track.appendChild(link);
   });
@@ -72,8 +72,8 @@ document.getElementById("total-conferencias").textContent=total;
 
 const dialog=document.getElementById("detalle-conferencia");
 const detalle=document.getElementById("detalle-contenido");
-function abrirDetalle(dia,ev){
-  detalle.innerHTML='<p class="eyebrow dark">'+esc(dia.fecha)+' · '+esc(ev[0])+'</p><p class="detail-type">'+esc(ev[1])+'</p><h2 id="detalle-titulo">'+esc(ev[2])+'</h2><p class="detail-speaker"><strong>PONENTE</strong><br>'+esc(ev[3])+'</p><h3>Resumen de la conferencia</h3><p class="detail-summary">'+esc(ev[4])+'</p><div class="keywords">'+ev[5].map(k=>'<span>'+esc(k)+'</span>').join("")+'</div>';
+function abrirDetalle(dia,ev,imageUrl){
+  detalle.innerHTML='<p class="eyebrow dark">'+esc(dia.fecha)+' · '+esc(ev[0])+'</p><p class="detail-type">'+esc(ev[1])+'</p><h2 id="detalle-titulo">'+esc(ev[2])+'</h2><img class="detail-image" src="'+esc(imageUrl)+'" alt="Imagen ilustrativa de '+esc(ev[2])+'"><p class="detail-speaker"><strong>PONENTE</strong><br>'+esc(ev[3])+'</p><h3>Resumen de la conferencia</h3><p class="detail-summary">'+esc(ev[4])+'</p><div class="keywords">'+ev[5].map(k=>'<span>'+esc(k)+'</span>').join("")+'</div>';
   dialog.showModal();
 }
 dialog.querySelector(".dialog-close").addEventListener("click",()=>dialog.close());
