@@ -72,9 +72,21 @@ document.getElementById("total-conferencias").textContent=total;
 
 const dialog=document.getElementById("detalle-conferencia");
 const detalle=document.getElementById("detalle-contenido");
+function redactarReflexiones(ev){
+  const temas=ev[5].filter(t=>!/(pendiente|por confirmar)/i.test(t));
+  const temaPrincipal=temas[0]||ev[2];
+  const temasTexto=temas.length>1
+    ? temas.slice(0,-1).join(", ")+" y "+temas[temas.length-1]
+    : temaPrincipal;
+  const resumen=ev[4].replace(/\s+/g," ").trim();
+  const primeraIdea=(resumen.split(/(?<=[.!?])\s+/)[0]||resumen).replace(/[.!?]+$/,"");
+  return {
+    conclusion:"Concluyo que "+primeraIdea.charAt(0).toLowerCase()+primeraIdea.slice(1)+". Esta conferencia me permite reconocer la importancia de comprender "+temaPrincipal.toLowerCase()+" y de relacionar los conocimientos tecnológicos con situaciones y necesidades reales. También considero fundamental mantener una actitud crítica y responsable al aplicar lo aprendido.",
+    interes:"Los puntos que considero más interesantes son "+temasTexto+". Me parece relevante la manera en que estos aspectos se relacionan con el tema “"+ev[2]+"”, porque muestran aplicaciones, oportunidades y retos que pueden influir en mi formación profesional.",
+    reto:"Mi reto personal será profundizar en "+temaPrincipal.toLowerCase()+", investigar herramientas y ejemplos relacionados con "+(temas[1]||ev[2]).toLowerCase()+" y poner lo aprendido en práctica mediante una actividad o pequeño proyecto. También me propongo evaluar los resultados, reconocer mis errores y mejorar continuamente."
+  };
+}
 function abrirDetalle(dia,ev,imageUrl,id){
-  const savedKey="next2026-reflexiones-"+id;
-  const saved=JSON.parse(localStorage.getItem(savedKey)||"{}");
   const retratos={
     "conferencia-1-3":{position:"0% 0%",name:"Mtra. Erika Vilches González"},
     "conferencia-1-5":{position:"33.333% 0%",name:"Dr. Héctor Pérez-Urbina"},
@@ -88,6 +100,7 @@ function abrirDetalle(dia,ev,imageUrl,id){
   const imagenHTML=retrato
     ? '<div class="detail-image portrait-sprite" role="img" aria-label="Fotografía de '+esc(retrato.name)+'" style="background-position:'+retrato.position+'"></div>'
     : '<img class="detail-image" src="'+esc(imageUrl)+'" alt="Imagen temática de '+esc(ev[2])+'">';
+  const reflexiones=redactarReflexiones(ev);
   detalle.innerHTML='<p class="eyebrow dark">'+esc(dia.fecha)+' · '+esc(ev[0])+'</p>'+
     '<p class="detail-type">'+esc(ev[1])+'</p>'+
     '<h2 id="detalle-titulo">'+esc(ev[2])+'</h2>'+
@@ -98,31 +111,15 @@ function abrirDetalle(dia,ev,imageUrl,id){
     '<div class="keywords">'+ev[5].map(k=>'<span>'+esc(k)+'</span>').join("")+'</div>'+
     '<section class="personal-work" aria-labelledby="personal-work-title">'+
       '<p class="eyebrow dark">ACTIVIDAD PERSONAL · ASISTENTE CON IA</p>'+
-      '<h3 id="personal-work-title">Reflexiona sobre esta actividad</h3>'+
-      '<p class="personal-instructions">Redacta con tus propias palabras. Usa el resumen y los temas como apoyo; las respuestas deben expresar tu experiencia y opinión personal.</p>'+
-      '<label for="conclusion-'+id+'">1. Mis conclusiones</label>'+
-      '<textarea id="conclusion-'+id+'" data-reflection="conclusion" placeholder="¿Qué comprendiste y qué conclusión personal obtuviste?">'+esc(saved.conclusion||"")+'</textarea>'+
-      '<label for="interest-'+id+'">2. Puntos de interés</label>'+
-      '<textarea id="interest-'+id+'" data-reflection="interest" placeholder="¿Qué idea, dato o ejemplo te llamó más la atención y por qué?">'+esc(saved.interest||"")+'</textarea>'+
-      '<label for="challenge-'+id+'">3. Mi reto personal</label>'+
-      '<textarea id="challenge-'+id+'" data-reflection="challenge" placeholder="¿Cómo aplicarás lo aprendido o qué habilidad te propones desarrollar?">'+esc(saved.challenge||"")+'</textarea>'+
-      '<button class="ai-prompt-button" type="button" data-ai-prompt>Copiar guía para revisar mis ideas con IA</button>'+
-      '<p class="save-status" role="status">Tus respuestas se guardan automáticamente en este navegador. Después puedes pegar la guía en tu asistente de IA; conserva tu experiencia y tus conclusiones personales.</p>'+
+      '<h3 id="personal-work-title">Reflexión personal</h3>'+
+      '<p class="personal-instructions">Texto redactado como propuesta de reflexión a partir del tema y el resumen de la conferencia. Puedes ajustarlo para que represente fielmente tu experiencia y opinión.</p>'+
+      '<h4>1. Mis conclusiones</h4>'+
+      '<p class="reflection-copy">'+esc(reflexiones.conclusion)+'</p>'+
+      '<h4>2. Puntos de interés</h4>'+
+      '<p class="reflection-copy">'+esc(reflexiones.interes)+'</p>'+
+      '<h4>3. Mi reto personal</h4>'+
+      '<p class="reflection-copy">'+esc(reflexiones.reto)+'</p>'+
     '</section>';
-  detalle.querySelectorAll("[data-reflection]").forEach(field=>{
-    field.addEventListener("input",()=>{
-      const values={};
-      detalle.querySelectorAll("[data-reflection]").forEach(input=>values[input.dataset.reflection]=input.value);
-      localStorage.setItem(savedKey,JSON.stringify(values));
-    });
-  });
-  const aiButton=detalle.querySelector("[data-ai-prompt]");
-  aiButton.addEventListener("click",async()=>{
-    const values={};
-    detalle.querySelectorAll("[data-reflection]").forEach(input=>values[input.dataset.reflection]=input.value);
-    const prompt="Ayúdame a mejorar la claridad y organización de mis ideas sobre esta actividad del Congreso NEXT UTXJ 2026, sin inventar experiencias ni escribir una reflexión que no sea mía. Haz preguntas para que yo profundice y señala errores de redacción.\\nConferencia: "+ev[2]+"\\nPonente: "+ev[3]+"\\nResumen: "+ev[4]+"\\nMis conclusiones: "+(values.conclusion||"Pendiente")+"\\nPuntos de interés: "+(values.interest||"Pendiente")+"\\nMi reto personal: "+(values.challenge||"Pendiente");
-    try{await navigator.clipboard.writeText(prompt);aiButton.textContent="Guía copiada";}catch(error){aiButton.textContent="No se pudo copiar la guía";}
-  });
   dialog.showModal();
 }
 dialog.querySelector(".dialog-close").addEventListener("click",()=>dialog.close());
