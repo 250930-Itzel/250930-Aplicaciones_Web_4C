@@ -176,22 +176,7 @@ footer>a:last-child{color:#4bd8f6}
 .personal-work .eyebrow{margin:0;color:#48d9f4}
 .personal-work h3{margin:0;color:#f0f7ff}
 .personal-instructions{margin:0 0 8px;color:#b7c9dc;font-size:13px;line-height:1.65}
-.personal-work label{margin-top:7px;color:#61dff4;font-size:12px;font-weight:800}
-.personal-work textarea{
-  display:block;
-  width:100%;
-  min-height:92px;
-  resize:vertical;
-  padding:12px 13px;
-  border:1px solid #31516c;
-  border-radius:10px;
-  outline:none;
-  background:#071525;
-  color:#eaf4ff;
-  font:400 13px/1.6 'DM Sans',sans-serif;
-}
-.personal-work textarea:focus{border-color:#36c9ef;box-shadow:0 0 0 3px rgba(54,201,239,.13)}
-.personal-work textarea::placeholder{color:#8198b0}
+.personal-work h4{margin:12px 0 0;color:#61dff4;font-size:14px;font-weight:800}\n.personal-work .reflection-copy{margin:0;color:#eaf4ff;font-size:14px;line-height:1.75}\n.personal-work .personal-instructions{margin:0;color:#b9cce0;font-size:13px;line-height:1.6}
 .save-status{margin:2px 0 0;color:#7fabc2;font-size:11px}
 @media(max-width:600px){
   .detail-image{max-height:210px}
