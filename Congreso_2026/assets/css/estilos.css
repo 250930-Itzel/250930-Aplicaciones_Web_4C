@@ -211,3 +211,17 @@ footer>a:last-child{color:#4bd8f6}
   border-radius:18px;
   box-shadow:0 12px 30px rgba(0,0,0,.35);
 }
+
+.ai-prompt-button{
+  justify-self:start;
+  margin-top:8px;
+  padding:11px 15px;
+  border:1px solid #1d9bc0;
+  border-radius:9px;
+  background:linear-gradient(100deg,#087eb8,#17b9d5);
+  color:#fff;
+  font:700 12px 'DM Sans',sans-serif;
+  cursor:pointer;
+}
+.ai-prompt-button:hover{filter:brightness(1.12)}
+.ai-prompt-button:focus-visible{outline:3px solid rgba(66,217,255,.35);outline-offset:2px}
