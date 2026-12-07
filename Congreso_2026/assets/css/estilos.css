@@ -125,3 +125,8 @@ footer{background:#040a13;color:#9eb3cc;border-top:1px solid #1b3854}
 footer>a:last-child{color:#4bd8f6}
 .institution-logo,.footer-institution-logo{box-shadow:0 8px 28px rgba(0,0,0,.24)}
 @media(max-width:760px){.hero{background:radial-gradient(circle at 85% 25%,rgba(36,197,245,.2),transparent 35%),linear-gradient(145deg,#050b15,#102b49)}}
+
+/* Imagen temática dentro de la ficha desplegable de cada conferencia */
+.detail-image{display:block;width:100%;max-height:320px;margin:18px 0 22px;object-fit:cover;object-position:center;border:1px solid rgba(90,190,220,.25);border-radius:16px;background:#071a35;box-shadow:0 12px 32px rgba(5,20,42,.16)}
+.conference-dialog{width:min(760px,calc(100% - 28px));max-height:88vh;overflow-y:auto}
+@media(max-width:600px){.detail-image{max-height:230px;border-radius:12px}.conference-dialog{padding:24px 18px}}
