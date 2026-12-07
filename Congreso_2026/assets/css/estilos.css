@@ -199,18 +199,7 @@ footer>a:last-child{color:#4bd8f6}
 }
 
 /* Retratos recortados de las fichas de ponentes del PDF oficial (rejilla 4 × 2). */
-.detail-image.portrait-sprite{
-  width:min(100%,260px);
-  height:auto;
-  aspect-ratio:1/1;
-  margin:18px auto 24px;
-  background-image:url("../imagenes/retratos-ponentes.jpg");
-  background-repeat:no-repeat;
-  background-size:400% 200%;
-  border:3px solid #d6e8f0;
-  border-radius:18px;
-  box-shadow:0 12px 30px rgba(0,0,0,.35);
-}
+
 
 .ai-prompt-button{
   justify-self:start;
@@ -228,34 +217,26 @@ footer>a:last-child{color:#4bd8f6}
 
 
 /* Corrección de recorte del mosaico de ponentes: 3 columnas × 4 filas. */
-.conference-dialog .detail-image.portrait-sprite{
-  display:block;
-  width:260px;
-  max-width:100%;
-  height:260px;
-  min-height:260px;
-  aspect-ratio:1/1;
-  background-color:#102b43;
-  background-image:url("/250930-Aplicaciones_Web_4C/Congreso_2026/assets/imagenes/retratos-ponentes.jpg") !important;
-  background-repeat:no-repeat !important;
-  background-size:300% 400% !important;
-  background-position:0 0;
-}
+.conference-dialog 
 
 
 /* Rejilla real del JPG: 448×224 px, 4 columnas × 2 filas. */
-.conference-dialog .detail-image.portrait-sprite{
+.conference-dialog 
+
+
+/* Retratos reales extraídos del PDF oficial. Mosaico 4 columnas × 2 filas. */
+.detail-image.portrait-sprite{
   display:block;
-  width:260px;
-  max-width:100%;
+  box-sizing:border-box;
+  width:min(260px,100%);
   height:260px;
   min-height:260px;
-  aspect-ratio:1/1;
   margin:18px auto 24px;
+  aspect-ratio:1/1;
   background-color:#102b43;
-  background-image:url("../imagenes/retratos-ponentes.jpg") !important;
-  background-repeat:no-repeat !important;
-  background-size:400% 200% !important;
+  background-image:url("../imagenes/retratos-ponentes.svg");
+  background-repeat:no-repeat;
+  background-size:400% 200%;
   border:3px solid #d6e8f0;
   border-radius:18px;
   box-shadow:0 12px 30px rgba(0,0,0,.35);
