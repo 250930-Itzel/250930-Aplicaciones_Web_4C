@@ -197,3 +197,17 @@ footer>a:last-child{color:#4bd8f6}
   .detail-image{max-height:210px}
   .personal-work{padding:17px}
 }
+
+/* Retratos recortados de las fichas de ponentes del PDF oficial (rejilla 4 × 2). */
+.detail-image.portrait-sprite{
+  width:min(100%,260px);
+  height:auto;
+  aspect-ratio:1/1;
+  margin:18px auto 24px;
+  background-image:url("../imagenes/retratos-ponentes.jpg");
+  background-repeat:no-repeat;
+  background-size:400% 200%;
+  border:3px solid #d6e8f0;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(0,0,0,.35);
+}
