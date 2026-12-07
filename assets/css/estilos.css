@@ -13,3 +13,10 @@
 .dialog-summary{margin:20px 0;color:#53667e;font-size:14px;line-height:1.85}
 .dialog-footnote{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--line);color:#8492a4;font-size:11px}
 @media(max-width:600px){.conference-dialog{padding:25px 20px;border-radius:17px}.conference-dialog h2{margin-right:26px}}
+
+/* Identidad institucional utilizada por la portada estática. */
+.institution-logo,.footer-institution-logo{display:inline-flex;align-items:center;max-width:190px}
+.institution-logo img{display:block;width:170px;max-height:62px;object-fit:contain;object-position:left center;filter:brightness(0) invert(1)}
+.footer-institution-logo img{display:block;width:130px;max-height:48px;object-fit:contain;filter:brightness(0) invert(1)}
+.area-kicker{margin:0 0 14px;color:#8eb8d8;font-size:12px;font-weight:800;letter-spacing:.16em}
+@media(max-width:600px){.institution-logo img{width:135px;max-height:52px}.footer-institution-logo img{width:110px}}
