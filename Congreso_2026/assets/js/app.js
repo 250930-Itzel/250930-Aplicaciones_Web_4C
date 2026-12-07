@@ -77,12 +77,12 @@ function abrirDetalle(dia,ev,imageUrl,id){
   const saved=JSON.parse(localStorage.getItem(savedKey)||"{}");
   const retratos={
     "conferencia-1-3":{position:"0% 0%",name:"Mtra. Erika Vilches González"},
-    "conferencia-1-5":{position:"33.333% 0%",name:"Dr. Héctor Pérez-Urbina"},
-    "conferencia-2-1":{position:"66.667% 0%",name:"Paco de las empanadas"},
+    "conferencia-1-5":{position:"50% 0%",name:"Dr. Héctor Pérez-Urbina"},
+    "conferencia-2-1":{position:"100% 0%",name:"Paco de las empanadas"},
     "conferencia-4-1":{position:"100% 0%",name:"Adolfo Lazzari"},
     "conferencia-5-1":{position:"0% 100%",name:"Rafa Carbajal"},
-    "conferencia-5-2":{position:"33.333% 100%",name:"Atleta Duilio Jared Carrillo González"},
-    "conferencia-5-4":{position:"66.667% 100%",name:"Ing. Fernando Alberto Aguilar Cano"}
+    "conferencia-5-2":{position:"50% 100%",name:"Atleta Duilio Jared Carrillo González"},
+    "conferencia-5-4":{position:"100% 100%",name:"Ing. Fernando Alberto Aguilar Cano"}
   };
   const retrato=retratos[id];
   const imagenHTML=retrato
